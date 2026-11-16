@@ -1,0 +1,27 @@
+// import {Globe,Network,FileText,Truck,Package,GraduationCap,ShieldCheck,Megaphone,LineChart} from 'lucide-react';
+// import {Section,Heading,Reveal,Btn} from '../components/ui.jsx';import {offers} from '../data/content.js';
+// const I=[Globe,Network,FileText,Truck,Package,GraduationCap,ShieldCheck,Megaphone,LineChart];
+// export default function Services(){document.title='Services | Zorva Ventures';return <>
+// <Section><Heading eyebrow="Services">End-to-End Export Solutions. Designed for Compliance, Scale, and Global Delivery.</Heading>
+// <Reveal><p className="mt-6 text-lg font-extrabold text-navy">Your All-in-One Export Partner. From Sourcing to Seamless Delivery.</p>
+// <p className="mt-3 max-w-3xl text-lg text-mute">We do more than handle shipments; we make international trade simple and worry-free. From introducing verified suppliers to managing logistics and compliance, we look after every detail so you can focus on growing your business. With technology-supported tracking, we guide each stage of your trade with clear insights, smooth operations and dependable support.</p></Reveal></Section>
+// <Section tint><div className="grid items-start gap-12 md:grid-cols-2"><div className="md:sticky md:top-28"><Heading eyebrow="What We Offer">Everything You Need to Export With Confidence</Heading>
+// <p className="mb-6 mt-4 text-lg text-mute">One partner for advice, sourcing, paperwork, shipping and growth.</p><Btn to="/contact">Share Your Requirement</Btn></div>
+// <div>{offers.map(([t,d],i)=>{const Ic=I[i];return <Reveal key={t}><details open={i===0} className="group mb-4 rounded-3xl border-l-4 border-transparent bg-white p-5 shadow-sm transition hover:translate-x-1 open:border-gold">
+// <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-bold text-navy [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-4"><span className="grid h-11 w-11 place-items-center rounded-xl bg-ivory text-teal transition group-open:bg-navy group-open:text-gold"><Ic size={22}/></span>{t}</span><span className="text-2xl group-open:hidden">+</span><span className="hidden text-2xl group-open:inline">−</span></summary>
+// <p className="mt-4 text-mute">{d}</p></details></Reveal>})}</div></div></Section></>}
+
+import {Link} from 'react-router-dom';import {Globe,Network,FileText,Truck,Package,GraduationCap,ShieldCheck,Megaphone,LineChart} from 'lucide-react';
+import {Section,Heading,Reveal,Btn} from '../components/ui.jsx';import {offers} from '../data/content.js';import heroImg from '../assets/services-hero.webp';
+const I=[Globe,Network,FileText,Truck,Package,GraduationCap,ShieldCheck,Megaphone,LineChart];
+export default function Services(){document.title='Services | Zorva Ventures';return <>
+<section className="relative overflow-hidden px-6 py-24 text-white md:py-32"><img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30"/>
+<div className="relative mx-auto max-w-7xl"><Reveal className="max-w-3xl"><p className="mb-3 text-sm font-bold uppercase tracking-widest text-gold">Services</p><h1 className="text-3xl font-extrabold leading-tight md:text-5xl">End-to-End Export Solutions. Designed for Compliance, Scale, and Global Delivery.</h1>
+<p className="mt-6 text-lg font-extrabold text-gold">Your All-in-One Export Partner. From Sourcing to Seamless Delivery.</p>
+<p className="mt-3 text-lg leading-relaxed text-white/85">We do more than handle shipments; we make international trade simple and worry-free. From introducing verified suppliers to managing logistics and compliance, we look after every detail so you can focus on growing your business. With technology-supported tracking, we guide each stage of your trade with clear insights, smooth operations and dependable support.</p>
+<div className="mt-8"><Link to="/contact" className="inline-flex rounded-full bg-gold px-8 py-3 font-bold text-black transition hover:-translate-y-0.5 hover:bg-white">Get In Touch +</Link></div></Reveal></div></section>
+<Section tint><div className="grid items-start gap-12 md:grid-cols-2"><div className="md:sticky md:top-28"><Heading eyebrow="What We Offer">Everything You Need to Export With Confidence</Heading>
+<p className="mb-6 mt-4 text-lg text-mute">One partner for advice, sourcing, paperwork, shipping and growth.</p><Btn to="/contact">Share Your Requirement</Btn></div>
+<div>{offers.map(([t,d],i)=>{const Ic=I[i];return <Reveal key={t}><details open={i===0} className="group mb-4 rounded-3xl border-l-4 border-transparent bg-white p-5 shadow-sm transition hover:translate-x-1 open:border-gold">
+<summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-bold text-navy [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-4"><span className="grid h-11 w-11 place-items-center rounded-xl bg-ivory text-teal transition group-open:bg-navy group-open:text-gold"><Ic size={22}/></span>{t}</span><span className="text-2xl group-open:hidden">+</span><span className="hidden text-2xl group-open:inline">−</span></summary>
+<p className="mt-4 text-mute">{d}</p></details></Reveal>})}</div></div></Section></>}

@@ -11,9 +11,9 @@ import {useState} from 'react';
 import {MapPin,Mail,Phone} from 'lucide-react';
 import {Section,Heading,Reveal} from '../components/ui.jsx';
 import {company,offices} from '../data/content.js';
-const field='mt-1 w-full rounded-xl border border-navy/20 bg-white px-4 py-3 font-normal outline-none transition focus:border-gold';
+const field='mt-1 w-full rounded-xl border border-navy/20 bg-white px-4 py-3 font-normal outline-none transition focus:border-teal';
 const F=({l,...p})=><label className="block text-sm font-semibold text-navy">{l}<input {...p} className={field}/></label>;
-const Info=({icon:I,title,children})=><li className="flex gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold/15 text-teal"><I size={22}/></span><div><h3 className="font-bold text-navy">{title}</h3><div className="mt-1 text-mute">{children}</div></div></li>;
+const Info=({icon:I,title,children})=><li className="flex gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy/10 text-teal"><I size={22}/></span><div><h3 className="font-bold text-navy">{title}</h3><div className="mt-1 text-mute">{children}</div></div></li>;
 export default function Contact(){document.title='Contact Us | Zorva Ventures';const [n,setN]=useState(false);
 return <>
 <Section><Heading eyebrow="Contact Us">Let&rsquo;s Build Your Global Trade Together</Heading>

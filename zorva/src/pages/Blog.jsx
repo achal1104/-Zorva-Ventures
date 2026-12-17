@@ -9,7 +9,7 @@ import {Section,Heading,Photo,Reveal,Btn} from '../components/ui.jsx';
 import {posts,author} from '../data/content.js';
 const fmt=(d,y)=>new Date(d).toLocaleDateString('en-GB',y?{day:'2-digit',month:'long',year:'numeric'}:{day:'2-digit',month:'long'});
 const cats=[...new Set(posts.map(p=>p.tag))];
-const Meta=({p,year})=><div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-mute"><span>{fmt(p.date,year)}</span><span>By {author}</span><span className="rounded-full bg-gold/15 px-3 py-1 font-bold uppercase tracking-wide text-teal">{p.tag}</span></div>;
+const Meta=({p,year})=><div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-mute"><span>{fmt(p.date,year)}</span><span>By {author}</span><span className="rounded-full bg-navy/10 px-3 py-1 font-bold uppercase tracking-wide text-teal">{p.tag}</span></div>;
 const Box=({title,children})=><div className="rounded-3xl bg-ivory p-6"><h3 className="text-lg font-extrabold text-navy">{title}</h3><div className="mt-4">{children}</div></div>;
 const Recent=({skip})=><Box title="Recent Articles"><ul className="space-y-4">{posts.filter(p=>p.slug!==skip).slice(0,3).map(p=><li key={p.slug}><Link to={'/blog/'+p.slug} className="group flex gap-3"><img src={p.img} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-xl object-cover"/><span><span className="block text-xs text-mute">{fmt(p.date,true)}</span><span className="text-sm font-bold text-navy group-hover:text-teal">{p.title}</span></span></Link></li>)}</ul></Box>;
 const CallBack=()=><div className="rounded-3xl bg-navy p-6 text-white"><h3 className="text-lg font-extrabold">Request a Call Back</h3><p className="mt-2 text-sm text-white/70">Your trusted partner for verified sourcing and seamless exports.</p><div className="mt-5"><Link to="/contact" className="inline-flex rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy transition hover:-translate-y-0.5">Contact Us</Link></div></div>;
@@ -25,7 +25,7 @@ return <Section><Heading eyebrow="Blog">Insights on Trade, Sourcing &amp; Export
 <p className="mt-2 text-mute">{p.text}</p>
 <Link to={'/blog/'+p.slug} className="ul mt-4 inline-block self-start font-bold text-teal">Read More +</Link></article></Reveal>)}</div>}</div>
 <aside className="space-y-6">
-<Box title="Search"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search articles" aria-label="Search articles" className="w-full rounded-full border border-navy/15 bg-white px-4 py-3 text-sm outline-none focus:border-gold"/></Box>
+<Box title="Search"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search articles" aria-label="Search articles" className="w-full rounded-full border border-navy/15 bg-white px-4 py-3 text-sm outline-none focus:border-teal"/></Box>
 <Box title="Categories"><ul className="space-y-2 text-sm font-semibold">{['All',...cats].map(c=><li key={c}><button onClick={()=>setCat(c)} className={'transition hover:text-teal '+(cat===c?'text-teal':'text-navy')}>{c}{c!=='All'&&<span className="ml-2 text-mute">({posts.filter(p=>p.tag===c).length})</span>}</button></li>)}</ul></Box>
 <Recent/><CallBack/></aside></div></Section>}
 export function Post(){const p=posts.find(x=>x.slug===useParams().slug)||posts[0];document.title=p.title+' | Zorva Ventures';
